@@ -1,0 +1,854 @@
+/* ================================
+   Components - buttons, chips, spec tables, figure plates, sheet headings
+   ================================ */
+
+/* ---------- Buttons ---------- */
+
+.btn,
+.btn-primary,
+.btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.2s var(--ease-out);
+}
+
+.btn svg,
+.btn-primary svg,
+.btn-line svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    transition: transform 0.25s var(--ease-out);
+}
+
+.btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.btn-primary:hover {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--on-signal);
+}
+
+.btn-primary:hover svg {
+    transform: translateX(3px);
+}
+
+.btn,
+.btn-line {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--rule-strong);
+}
+
+.btn:hover,
+.btn-line:hover {
+    border-color: var(--ink);
+    background: var(--sheet);
+}
+
+.btn:active,
+.btn-primary:active,
+.btn-line:active {
+    transform: translateY(1px);
+}
+
+/* ---------- Chips and tags ---------- */
+
+.chip {
+    --chip: var(--c, var(--dom-default));
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid color-mix(in srgb, var(--chip) 40%, var(--rule));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--chip) 9%, transparent);
+    color: color-mix(in srgb, var(--chip) 78%, var(--ink));
+    font-size: 0.74rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.chip::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    background: var(--chip);
+}
+
+.chip-plain::before {
+    display: none;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--sheet);
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+}
+
+.status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-3);
+}
+
+.status-active::before {
+    background: var(--signal);
+}
+
+.status-maintained::before {
+    background: var(--amber);
+}
+
+/* ---------- Spec table ---------- */
+
+.spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.spec th,
+.spec td {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+}
+
+.spec tr:first-child th,
+.spec tr:first-child td {
+    border-top: 1px solid var(--ink);
+}
+
+.spec th {
+    width: 42%;
+    padding-right: 16px;
+    font-weight: 500;
+    color: var(--ink-3);
+}
+
+.spec td {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.spec td.num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Figure plate ---------- */
+
+.plate {
+    margin: 0;
+}
+
+.plate-frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--sheet-2);
+}
+
+.plate-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+}
+
+.plate figcaption,
+.fig-caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--ink-3);
+}
+
+.fig-no {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* ---------- Sheet headings (section titles inside a page) ---------- */
+
+.sheet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+}
+
+.sheet-head h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+}
+
+.sheet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--signal);
+    text-decoration: none;
+    white-space: nowrap;
+    background: none;
+    border: none;
+}
+
+.sheet-link svg {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.25s var(--ease-out);
+}
+
+.sheet-link:hover {
+    text-decoration: underline;
+}
+
+.sheet-link:hover svg {
+    transform: translateX(3px);
+}
+
+/* ---------- Page heading (every non-home page) ---------- */
+
+.page-head {
+    display: grid;
+    gap: 10px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.page-head h1 {
+    font-family: var(--font-narrow);
+    font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+}
+
+.page-lead {
+    max-width: 66ch;
+    font-size: 1.02rem;
+    color: var(--ink-2);
+}
+
+.page-wrap {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 36px 40px 64px;
+}
+
+@media (max-width: 860px) {
+    .page-wrap {
+        padding: 24px 16px 48px;
+    }
+}
+
+/* ---------- Revision history rows (home + articles hub) ---------- */
+
+.rev-list {
+    list-style: none;
+}
+
+.rev-row {
+    display: grid;
+    grid-template-columns: 6.4rem 8.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.rev-row[hidden] {
+    display: none;
+}
+
+.rev-date {
+    font-size: 0.76rem;
+    color: var(--ink-3);
+}
+
+.rev-domain {
+    justify-self: start;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rev-link {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.rev-title {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rev-path {
+    font-size: 0.8rem;
+    color: var(--ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rev-link:hover .rev-title {
+    color: var(--signal);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+@media (max-width: 640px) {
+    .rev-row {
+        grid-template-columns: auto 1fr;
+        gap: 4px 10px;
+    }
+
+    .rev-link {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------- Prose (article bodies, project notes) ---------- */
+
+.prose {
+    --code-bg: var(--sheet);
+    --code-k: #8a3fbf;
+    --code-s: #0a7a61;
+    --code-n: #2f55c8;
+    --code-m: #a55a06;
+    --code-c: #6b747c;
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: var(--ink);
+    overflow-wrap: break-word;
+}
+
+html.dark .prose {
+    --code-bg: var(--sheet);
+    --code-k: #c590f2;
+    --code-s: #3fd0a8;
+    --code-n: #86a6ff;
+    --code-m: #f0b45a;
+    --code-c: #7d8a91;
+}
+
+.prose > * + * {
+    margin-top: 1em;
+}
+
+.prose h2 {
+    margin-top: 2.2em;
+    padding-top: 0.9em;
+    border-top: 1px solid var(--rule);
+    font-size: 1.42rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    scroll-margin-top: 24px;
+}
+
+.prose > h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.prose h3 {
+    margin-top: 1.8em;
+    font-size: 1.14rem;
+    font-weight: 700;
+    line-height: 1.4;
+    scroll-margin-top: 24px;
+}
+
+.prose h4,
+.prose h5 {
+    margin-top: 1.5em;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+    margin-top: 0.6em;
+}
+
+.prose a {
+    color: var(--signal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.prose a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.prose strong {
+    font-weight: 700;
+}
+
+.prose ul,
+.prose ol {
+    padding-left: 1.4em;
+}
+
+.prose li + li {
+    margin-top: 0.35em;
+}
+
+.prose li > ul,
+.prose li > ol {
+    margin-top: 0.35em;
+}
+
+.prose ul li::marker {
+    color: var(--ink-3);
+}
+
+.prose ol li::marker {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    color: var(--ink-3);
+}
+
+.prose blockquote {
+    padding: 2px 0 2px 18px;
+    border-left: 2px solid var(--rule-strong);
+    color: var(--ink-2);
+}
+
+.prose hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 2em 0;
+}
+
+.prose img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+}
+
+.prose :not(pre) > code {
+    padding: 0.12em 0.38em;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: var(--sheet-2);
+    font-size: 0.86em;
+    overflow-wrap: anywhere;
+}
+
+.prose pre {
+    overflow-x: auto;
+    padding: 16px 18px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--code-bg) !important;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    tab-size: 4;
+}
+
+.prose pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: inherit;
+}
+
+/* Table: scrolls on its own when it is wider than the column */
+.prose table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.prose th,
+.prose td {
+    padding: 8px 14px 8px 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+}
+
+.prose th {
+    border-bottom-color: var(--ink);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.prose tr:first-child th {
+    border-top: 0;
+}
+
+.prose .math-block {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0;
+}
+
+.prose .katex {
+    font-size: 1.08em;
+}
+
+/* Diagrams (```mermaid): a numbered figure plate, drawn by js/diagram.js.
+   The figure is a card; the diagram sits on a dotted canvas inside it. */
+.prose {
+    counter-reset: fig;
+}
+
+.prose .diagram {
+    position: relative;
+    counter-increment: fig;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 8px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+}
+
+.prose .diagram pre.mermaid {
+    margin: 0;
+    padding: 28px 20px 24px;
+    border: 0;
+    border-radius: calc(var(--radius-lg) - 2px);
+    background-color: var(--paper) !important;
+    background-image: radial-gradient(circle at 1px 1px, var(--rule-strong) 1px, transparent 1.2px) !important;
+    background-size: 18px 18px !important;
+    background-position: 9px 9px !important;
+    overflow-x: auto;
+    text-align: center;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    /* Source text stays hidden until drawn, so it never flashes */
+    opacity: 0;
+    min-height: 120px;
+    transition: opacity 0.2s var(--ease-out);
+}
+
+html.dark .prose .diagram pre.mermaid {
+    background-image: radial-gradient(circle at 1px 1px, var(--rule) 1px, transparent 1.2px) !important;
+}
+
+.prose .diagram.is-ready pre.mermaid {
+    opacity: 1;
+    min-height: 0;
+}
+
+.prose .diagram svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.prose .diagram figcaption {
+    margin: 0;
+    padding: 12px 52px 6px 10px;
+    min-height: 48px;
+    color: var(--ink-2);
+    font-size: 0.86rem;
+    line-height: 1.65;
+}
+
+.prose .diagram figcaption::before {
+    content: "Fig. " counter(fig);
+    margin-right: 0.7em;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--signal);
+    letter-spacing: 0.02em;
+}
+
+html[lang="zh"] .prose .diagram figcaption::before {
+    content: "圖 " counter(fig);
+}
+
+.prose .diagram:not(:has(figcaption)) {
+    padding-bottom: 54px;
+}
+
+/* Enlarge button, bottom-right beside the caption so it never covers the drawing */
+.diagram__zoom {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+    color: var(--ink-3);
+    cursor: zoom-in;
+    opacity: 0.85;
+    transition: color 0.15s var(--ease-out), border-color 0.15s var(--ease-out), opacity 0.15s var(--ease-out);
+}
+
+.diagram__zoom:hover,
+.diagram__zoom:focus-visible {
+    color: var(--signal);
+    border-color: var(--signal);
+    opacity: 1;
+}
+
+.diagram__zoom:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+}
+
+.diagram-zoom {
+    width: fit-content;
+    min-width: min(96vw, 520px);
+    max-width: 96vw;
+    max-height: 92vh;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+    color: var(--ink);
+    box-shadow: var(--elev-2);
+}
+
+.diagram-zoom::backdrop {
+    background: rgba(2, 6, 23, 0.62);
+    backdrop-filter: blur(3px);
+}
+
+.diagram-zoom__canvas {
+    max-height: calc(92vh - 96px);
+    overflow: auto;
+    padding: 40px 28px 28px;
+    text-align: center;
+    background-color: var(--paper);
+    background-image: radial-gradient(circle at 1px 1px, var(--rule-strong) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+}
+
+html.dark .diagram-zoom__canvas {
+    background-image: radial-gradient(circle at 1px 1px, var(--rule) 1px, transparent 1.2px);
+}
+
+.diagram-zoom__caption {
+    margin: 0;
+    padding: 12px 20px 16px;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.diagram-zoom__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+    color: var(--ink-2);
+    cursor: pointer;
+}
+
+.diagram-zoom__close:hover,
+.diagram-zoom__close:focus-visible {
+    color: var(--signal);
+    border-color: var(--signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prose .diagram pre.mermaid,
+    .diagram__zoom { transition: none; }
+}
+
+/* Syntax colours (chroma classes), following the theme */
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: var(--code-c); font-style: italic; }
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt, .chroma .ow { color: var(--code-k); }
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: var(--code-s); }
+.chroma .nf, .chroma .fm, .chroma .nc, .chroma .nn, .chroma .nb, .chroma .bp, .chroma .nd, .chroma .ne, .chroma .nt { color: var(--code-n); }
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .na { color: var(--code-m); }
+.chroma .gd { color: var(--danger); }
+.chroma .gi { color: var(--signal); }
+.chroma .hl { display: block; background: var(--signal-wash); }
+.chroma .lnt, .chroma .ln { color: var(--ink-3); margin-right: 12px; }
+
+/* ---------- Sidebar controls and social links (original layout) ---------- */
+
+.controls {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex: 1;
+}
+
+.control-btn,
+.social-link {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--square-btn-bg);
+    border: 1px solid var(--square-btn-border);
+    color: var(--square-btn-icon);
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.control-btn:hover,
+.social-link:hover {
+    color: var(--nav-text-strong);
+    border-color: var(--square-btn-hover-border);
+    background-color: color-mix(in srgb, var(--square-btn-bg) 85%, #3b82f6);
+}
+
+.control-btn:focus-visible,
+.social-link:focus-visible {
+    outline: 2px solid #3498ff;
+    outline-offset: 2px;
+}
+
+.control-btn .icon-sun,
+.control-btn .icon-moon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.control-btn.lang-toggle svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Theme Toggle Icons */
+.theme-toggle .icon-sun {
+    display: block;
+}
+
+.theme-toggle .icon-moon {
+    display: none;
+}
+
+.dark .theme-toggle .icon-sun {
+    display: none;
+}
+
+.dark .theme-toggle .icon-moon {
+    display: block;
+}
+
+.lang-text {
+    font-weight: 600;
+    display: none;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: nowrap;
+    flex: 1;
+}
+
+.social-link svg {
+    width: 19px;
+    height: 19px;
+}
+
+
+/* ---------- Light theme lift: floating surfaces get a soft shadow ---------- */
+
+.plate-frame,
+.roadmap-container,
+.pager-link,
+.fig-dialog {
+    box-shadow: var(--elev-1);
+}
+
+.part-link:hover .part-plate,
+.pager-link:hover {
+    box-shadow: var(--elev-2);
+}

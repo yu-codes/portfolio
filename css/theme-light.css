@@ -1,0 +1,234 @@
+/* ================================
+   Light theme - "Aurora Glass"
+   A soft blue / violet / cyan aurora sits behind the whole app; every
+   surface above it (sidebar, topbar, cards, panels, figures) is frosted
+   white glass with a white rim and a cool blue shadow. Hard ink rules
+   become a blue-to-violet hairline. Layout is untouched: this file only
+   changes paint, and only when <html> does not carry .dark.
+   ================================ */
+
+html:not(.dark) {
+    --radius: 8px;
+    --radius-lg: 14px;
+
+    --aurora:
+        radial-gradient(38% 42% at 8% 4%, rgba(96, 165, 250, 0.26), transparent 70%),
+        radial-gradient(34% 40% at 92% 6%, rgba(167, 139, 250, 0.22), transparent 70%),
+        radial-gradient(40% 44% at 86% 96%, rgba(34, 211, 238, 0.16), transparent 70%),
+        radial-gradient(36% 40% at 4% 92%, rgba(129, 140, 248, 0.14), transparent 70%),
+        linear-gradient(180deg, #f8fafc 0%, #f5f7fd 100%);
+    --glass: rgba(255, 255, 255, 0.62);
+    --glass-strong: rgba(255, 255, 255, 0.82);
+    --glass-rim: rgba(255, 255, 255, 0.85);
+    --glass-blur: blur(16px) saturate(160%);
+    --glass-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.05),
+        0 1px 1px rgba(15, 23, 42, 0.03),
+        0 14px 36px -18px rgba(30, 58, 138, 0.24);
+    --glass-shadow-hover:
+        0 0 0 1px rgba(37, 99, 235, 0.16),
+        0 2px 4px rgba(15, 23, 42, 0.04),
+        0 22px 44px -20px rgba(30, 58, 138, 0.34);
+    --hairline: linear-gradient(90deg, #2563eb, #7c3aed 55%, rgba(124, 58, 237, 0.08));
+}
+
+html:not(.dark) body {
+    background: var(--aurora);
+    background-attachment: fixed;
+}
+
+html:not(.dark) ::selection {
+    background: var(--selection);
+}
+
+/* ---------- App chrome ---------- */
+
+html:not(.dark) .sidebar {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: 1px 0 0 rgba(15, 23, 42, 0.05), 12px 0 40px -28px rgba(30, 58, 138, 0.3);
+}
+
+html:not(.dark) .topbar,
+html:not(.dark) .site-footer {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* Active nav pill: the same pastel watercolour wash as the home "Explore
+   Articles" button - sky, lavender, rose and peach stains on white, a white
+   inner rim and a soft lilac shadow; no coloured border, no halo */
+html:not(.dark) .nav-item.active::after,
+html:not(.dark) .mobile-nav-item.active::after {
+    border-color: transparent;
+    background:
+        radial-gradient(70% 120% at 0% 30%, rgba(191, 219, 254, 0.95), transparent 70%),
+        radial-gradient(60% 130% at 55% 0%, rgba(221, 214, 254, 0.9), transparent 70%),
+        radial-gradient(55% 120% at 100% 90%, rgba(252, 211, 224, 0.85), transparent 70%),
+        radial-gradient(40% 90% at 70% 110%, rgba(254, 230, 205, 0.8), transparent 70%),
+        #ffffff;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.06),
+        0 12px 28px -16px rgba(91, 80, 160, 0.45);
+}
+
+html:not(.dark) .nav-item.active::before,
+html:not(.dark) .mobile-nav-item.active::before {
+    display: none;
+}
+
+html:not(.dark) .nav-item.active,
+html:not(.dark) .mobile-nav-item.active {
+    color: #2f4a9e;
+}
+
+html:not(.dark) .nav-item.active .icon,
+html:not(.dark) .mobile-nav-item.active .icon {
+    color: #5470c8;
+    filter: none;
+}
+
+/* ---------- Headings: the ink rule becomes the aurora hairline ---------- */
+
+html:not(.dark) .page-head h1,
+html:not(.dark) .article-header h1 {
+    background: linear-gradient(100deg, #0f172a 0%, #1e3a8a 55%, #5b21b6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+html:not(.dark) .page-head,
+html:not(.dark) .article-header,
+html:not(.dark) .sheet-head {
+    border-bottom: 1px solid transparent;
+    border-image: var(--hairline) 1;
+}
+
+html:not(.dark) .kb-figures,
+html:not(.dark) .ds-notes .prose,
+html:not(.dark) .pager,
+html:not(.dark) .spec tr:first-child th,
+html:not(.dark) .spec tr:first-child td {
+    border-top: 1px solid transparent;
+    border-image: var(--hairline) 1;
+}
+
+/* ---------- Buttons ---------- */
+
+html:not(.dark) .btn-primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+html:not(.dark) .btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+    color: #ffffff;
+}
+
+html:not(.dark) .btn-line,
+html:not(.dark) .btn {
+    border-color: rgba(15, 23, 42, 0.1);
+    background-color: var(--glass);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+}
+
+html:not(.dark) .btn-primary {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+html:not(.dark) .btn:hover,
+html:not(.dark) .btn-line:hover {
+    border-color: #93c5fd;
+    background-color: var(--glass-strong);
+}
+
+html:not(.dark) .tag {
+    border-color: rgba(15, 23, 42, 0.07);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Glass surfaces ---------- */
+
+html:not(.dark) .plate-frame,
+html:not(.dark) .roadmap-container,
+html:not(.dark) .resume-card,
+html:not(.dark) .pager-link,
+html:not(.dark) .timetree-toggle {
+    border: 1px solid var(--glass-rim);
+    background: var(--glass);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+}
+
+html:not(.dark) .plate-frame,
+html:not(.dark) .roadmap-container,
+html:not(.dark) .resume-card {
+    border-radius: var(--radius-lg);
+}
+
+html:not(.dark) .pager-link:hover,
+html:not(.dark) .part-link:hover .part-plate {
+    border-color: var(--glass-rim);
+    background: var(--glass-strong);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+/* Roadmap: the stage takes on the glass instead of a flat paper fill */
+html:not(.dark) .articles-section {
+    --kb-surface: var(--glass);
+    --rm-stage: transparent;
+    --rm-toggle-ink: #ffffff;
+    --rm-node-bg: rgba(255, 255, 255, 0.9);
+    --rm-dot: rgba(37, 99, 235, 0.12);
+}
+
+/* Resume: cards are glass; section titles get the hairline */
+html:not(.dark) .resume-card h2 {
+    border-bottom: 1px solid transparent;
+    border-image: var(--hairline) 1;
+}
+
+html:not(.dark) .resume-skills-list li {
+    background: rgba(37, 99, 235, 0.08);
+    color: #1d4ed8;
+}
+
+/* Project datasheet: blocks are glass chips instead of ink boxes */
+html:not(.dark) .bd-item {
+    border-color: rgba(15, 23, 42, 0.08);
+    background: var(--glass-strong);
+    box-shadow: 0 6px 16px -12px rgba(30, 58, 138, 0.4);
+}
+
+html:not(.dark) .bd-layer:first-child .bd-item {
+    border-color: color-mix(in srgb, var(--c) 45%, transparent);
+    background: color-mix(in srgb, var(--c) 8%, rgba(255, 255, 255, 0.85));
+}
+
+/* Code blocks and tables inside prose read as frosted plates */
+html:not(.dark) .prose {
+    --code-bg: rgba(255, 255, 255, 0.72);
+}
+
+/* Dialogs stay opaque so the image is not muddied */
+html:not(.dark) .fig-dialog {
+    border-color: var(--glass-rim);
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    box-shadow: 0 30px 80px -30px rgba(15, 23, 42, 0.45);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    html:not(.dark) {
+        --glass: rgba(255, 255, 255, 0.96);
+        --glass-strong: #ffffff;
+    }
+}

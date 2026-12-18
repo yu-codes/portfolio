@@ -1,0 +1,57 @@
+/* ================================
+   Page transition - a short fade of the paper over the content area
+   ================================ */
+
+.page-transition-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+}
+
+.page-transition-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+.transition-fade {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    opacity: 0;
+}
+
+.page-transition-overlay.exit .transition-fade {
+    animation: ptFadeIn 0.22s ease forwards;
+}
+
+.page-transition-overlay.enter .transition-fade {
+    animation: ptFadeOut 0.3s ease forwards;
+}
+
+@keyframes ptFadeIn {
+    from { opacity: 0; }
+    to { opacity: 0.96; }
+}
+
+@keyframes ptFadeOut {
+    from { opacity: 0.96; }
+    to { opacity: 0; }
+}
+
+@media (max-width: 860px) {
+    .page-transition-overlay {
+        position: fixed;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-transition-overlay.exit .transition-fade,
+    .page-transition-overlay.enter .transition-fade {
+        animation-duration: 0.01s;
+    }
+}
