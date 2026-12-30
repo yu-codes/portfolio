@@ -1,0 +1,361 @@
+/* ================================
+   Base - fonts, tokens, reset, typography
+   Light is clear water: blue-white ground, white sheets, navy ink and one
+   blue signal, with soft lift on floating cards. Dark is the original
+   deep-sea navy with a luminous blue signal.
+   ================================ */
+
+@font-face {
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("../fonts/archivo-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("../fonts/archivo-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Archivo Narrow";
+    font-style: normal;
+    font-weight: 600 700;
+    font-display: swap;
+    src: url("../fonts/archivo-narrow-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Archivo Narrow";
+    font-style: normal;
+    font-weight: 600 700;
+    font-display: swap;
+    src: url("../fonts/archivo-narrow-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("../fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Tokens ---------- */
+
+:root {
+    --font-sans: "Archivo", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --font-narrow: "Archivo Narrow", "Archivo", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, "Microsoft JhengHei", monospace;
+
+    /* Light: Aurora Glass - slate ink on a cool white ground, frosted white
+       surfaces over a soft blue / violet / cyan aurora (see theme-light.css) */
+    --paper: #f8fafc;
+    --sheet: #ffffff;
+    --sheet-2: #f1f5f9;
+    --sheet-3: #e2e8f0;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --ink-3: #5b6b82;
+    --rule: #e2e8f0;
+    --rule-strong: #cbd5e1;
+    --signal: #2563eb;
+    --signal-strong: #1d4ed8;
+    --signal-wash: #eff6ff;
+    --on-signal: #ffffff;
+    --amber: #a55a06;
+    --amber-wash: #fbefdc;
+    --danger: #b42318;
+    --selection: #c7d7fe;
+
+    /* Soft lift for floating cards (light only; dark relies on glow + glass) */
+    --elev-1: 0 1px 1px rgba(15, 23, 42, 0.04), 0 12px 32px -16px rgba(30, 58, 138, 0.2);
+    --elev-2: 0 1px 2px rgba(15, 23, 42, 0.05), 0 22px 44px -20px rgba(30, 58, 138, 0.3);
+
+    /* Discipline colours (knowledge base domains + project groups) */
+    --dom-computer-science: #087f8c;
+    --dom-ai: #7c3aed;
+    --dom-backend: #4338ca;
+    --dom-frontend: #c2410c;
+    --dom-cloud: #0e7490;
+    --dom-web: #c2410c;
+    --dom-default: #2563eb;
+
+    --radius: 3px;
+    --radius-lg: 6px;
+    --sidebar-w: 288px;
+    --topbar-h: 56px;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Compatibility names still read by resume, milestone and roadmap styles */
+    --primary-color: var(--signal);
+    --secondary-color: var(--signal-strong);
+    --text-color: var(--ink);
+    --bg-color: var(--paper);
+    --border-color: var(--rule);
+    --sidebar-text: var(--ink-3);
+    --card-bg: var(--sheet);
+    --card-bg-rgb: 255, 255, 255;
+    --border-rgb: 226, 232, 240;
+    --shadow: none;
+    --scrollbar-thumb: rgba(37, 99, 235, 0.25);
+    --tag-bg: var(--sheet-2);
+    --tag-color: var(--ink-2);
+    --tag-border: var(--rule);
+    --accent: var(--signal);
+    --accent-bright: var(--signal);
+
+    /* Sidebar / topbar (original layout.css) - light version: frosted glass */
+    --sidebar-bg: rgba(255, 255, 255, 0.58);
+    --sidebar-border: rgba(255, 255, 255, 0.75);
+    --sidebar-rule: rgba(15, 23, 42, 0.07);
+    --button-border: #cbd5e1;
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(15, 23, 42, 0.06);
+    --sb-name: #0f172a;
+    --sb-tagline: #5b6b82;
+    --sb-meta: #334155;
+    --sb-meta-icon: #64748b;
+    --sb-ring: #ffffff;
+    --sb-ring-edge: #e2e8f0;
+    --sb-status-bg: #ffffff;
+    --nav-text: #334155;
+    --nav-text-strong: #0f172a;
+    --nav-icon: #64748b;
+    --nav-hover-bg: rgba(255, 255, 255, 0.7);
+    --nav-active-text: #1d4ed8;
+    --nav-active-fill:
+        radial-gradient(45% 130% at 0% 50%, rgba(37, 99, 235, 0.16), transparent 75%) padding-box,
+        linear-gradient(90deg, rgba(239, 246, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 45%, rgba(245, 243, 255, 0.9) 100%) padding-box;
+    --nav-active-edge: rgba(37, 99, 235, 0.18);
+    --nav-active-detail: #eff6ff;
+    --nav-halo-opacity: 0.35;
+    --topbar-icon: #0f172a;
+    --topbar-btn-bg: rgba(255, 255, 255, 0.7);
+    --topbar-btn-border: rgba(37, 99, 235, 0.4);
+    --topbar-btn-text: #0f172a;
+    --square-btn-bg: rgba(255, 255, 255, 0.7);
+    --square-btn-border: rgba(15, 23, 42, 0.08);
+    --square-btn-icon: #334155;
+    --square-btn-hover-border: #93c5fd;
+
+    color-scheme: light;
+}
+
+html.dark {
+    /* Dark: the original deep-sea navy */
+    --paper: #070d1a;
+    --sheet: #0e1930;
+    --sheet-2: #132140;
+    --sheet-3: #1a2b50;
+    --ink: #e6edf7;
+    --ink-2: #b4c2d6;
+    --ink-3: #8597b2;
+    --rule: #1d2a44;
+    --rule-strong: #2f4366;
+    --signal: #5aa2ff;
+    --signal-strong: #93c5fd;
+    --signal-wash: rgba(59, 130, 246, 0.14);
+    --on-signal: #ffffff;
+    --amber: #f0b45a;
+    --amber-wash: rgba(240, 180, 90, 0.13);
+    --danger: #ff8a7a;
+    --selection: rgba(59, 130, 246, 0.35);
+
+    --elev-1: none;
+    --elev-2: none;
+
+    --dom-computer-science: #55d6dc;
+    --dom-ai: #b39afc;
+    --dom-backend: #8b93ff;
+    --dom-frontend: #f2aa52;
+    --dom-cloud: #22d3ee;
+    --dom-web: #f2aa52;
+    --dom-default: #5aa2ff;
+
+    --card-bg-rgb: 14, 25, 48;
+    --border-rgb: 29, 42, 68;
+    --scrollbar-thumb: rgba(96, 140, 210, 0.3);
+
+    /* Sidebar / topbar - the original values */
+    --sidebar-bg: #08111e;
+    --sidebar-border: #121d2e;
+    --sidebar-rule: #131c2b;
+    --button-border: #2a3a58;
+    --glass-bg: rgba(8, 17, 36, 0.6);
+    --glass-border: rgba(148, 182, 255, 0.08);
+    --sb-name: #ffffff;
+    --sb-tagline: #bac6d8;
+    --sb-meta: #aebbd0;
+    --sb-meta-icon: #bbcde4;
+    --sb-ring: #0b101b;
+    --sb-ring-edge: #1a2538;
+    --sb-status-bg: #162432;
+    --nav-text: #d2dce9;
+    --nav-text-strong: #ffffff;
+    --nav-icon: #c3d1e7;
+    --nav-hover-bg: rgba(148, 182, 255, 0.05);
+    --nav-active-text: #88d2ff;
+    --nav-active-fill:
+        radial-gradient(45% 130% at 0% 50%, rgba(14, 100, 210, 0.42), transparent 75%) padding-box,
+        linear-gradient(90deg, #0a2c5c 0%, #0a1f40 42%, #0b1f45 75%, #0d2452 100%) padding-box;
+    --nav-active-edge: rgba(30, 90, 200, 0.12);
+    --nav-active-detail: #0a2550;
+    --nav-halo-opacity: 1;
+    --topbar-icon: #ffffff;
+    --topbar-btn-bg: rgba(8, 22, 52, 0.55);
+    --topbar-btn-border: #1c52b2;
+    --topbar-btn-text: #ffffff;
+    --square-btn-bg: #0c1321;
+    --square-btn-border: #17202f;
+    --square-btn-icon: #b9c6d6;
+    --square-btn-hover-border: #2b3c57;
+
+    color-scheme: dark;
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01" 1;
+}
+
+/* Desktop scrolls inside .main-scroll, so the document itself stays still.
+   Phones (<= 768px, see layout.css) scroll the document, so never lock it there. */
+@media (min-width: 769px) {
+    body {
+        overflow: hidden;
+    }
+}
+
+img,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--signal);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--ink);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+::selection {
+    background: var(--selection);
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+}
+
+/* Scrollbars drawn from the palette */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 3px solid transparent;
+    border-radius: 10px;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Mono is for measurements: part numbers, dates, counts */
+.mono,
+time,
+code,
+kbd,
+samp {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
